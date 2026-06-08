@@ -1,0 +1,3 @@
+[submodule "artist_connection"]
+	path = artist_connection
+	url = git@github.com:SameC137/music6degrees.git

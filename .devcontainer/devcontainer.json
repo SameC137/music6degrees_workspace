@@ -1,0 +1,33 @@
+{
+  "name": "Artist Connection Dev Container",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "cweijan.vscode-mysql-client2"
+      ]
+    }
+  },
+  "mounts": [
+    "source=dump-data,target=${containerWorkspaceFolder}/data/dump,type=volume"
+  ],
+  "forwardPorts": [
+    3000,
+    5432
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Frontend",
+      "onAutoForward": "openBrowserOnce",
+      "protocol": "http"
+    },
+    "5432": {
+      "label": "Database",
+      "onAutoForward": "ignore"
+    }
+  }
+}

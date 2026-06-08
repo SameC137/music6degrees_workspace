@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+  
+    {
+      "label": "Install Dependencies",
+      "type": "shell",
+      "command": "cd artist_connection && ([ ! -d \"node_modules\" ] && npm ci || echo \"node_modules exists, skipping install\")",
+      "problemMatcher": [],
+    },
+  
+ 
+    {
+      "label": "Start Application",
+      "type": "shell",
+      "command": "cd artist_connection && npm run dev",
+      "isBackground": false,
+      "dependsOn": ["Install Dependencies"],
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*VITE v.*$",
+          "endsPattern": "^.*Local:.*$"
+        }
+      },
+      "runOptions": {
+        "runOn": "folderOpen",
+        "instanceLimit": 1
+      }
+    },
+    // {
+    //   "label": "Run Seed",
+    //   "type": "shell",
+    //   "command": "cd backend && wait-for-it localhost:3000 -t 300 && npm run seed",
+    //   "problemMatcher": [],
+    //   "runOptions": {
+    //     "runOn": "folderOpen"
+    //   }
+    // }
+  ]
+}
